@@ -13,14 +13,14 @@ void main() {
   gl_FragColor = vec4(u_idColor, 1.0);
 }`;
 
-export function createShader(gl: { createShader: (arg0: any) => any; shaderSource: (arg0: any, arg1: any) => void; compileShader: (arg0: any) => void; }, type: any, source: any) {
+export function createShader(gl: WebGLRenderingContext, type: number, source: string) {
   const shader = gl.createShader(type);
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
   return shader;
 }
 
-export function createProgram(gl: { VERTEX_SHADER: any; FRAGMENT_SHADER: any; createProgram: () => any; attachShader: (arg0: any, arg1: any) => void; linkProgram: (arg0: any) => void; }, vsSrc: any, fsSrc: any) {
+export function createProgram(gl: WebGLRenderingContext, vsSrc: string, fsSrc: string) {
   const vs = createShader(gl, gl.VERTEX_SHADER, vsSrc);
   const fs = createShader(gl, gl.FRAGMENT_SHADER, fsSrc);
   const program = gl.createProgram();
