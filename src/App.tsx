@@ -156,8 +156,6 @@ const App: React.FC = () => {
   });
 
   const viewDistance = Math.max(radius * 3, 60);
-  const minDistance = Math.max(radius * 1.2, 20);
-  const maxDistance = Math.max(radius * 8, 200);
 
   return (
     <div style={{ width: '1900px', height: '900px', background: backgroundColor}}>      
